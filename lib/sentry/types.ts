@@ -20,8 +20,8 @@ export interface SentryEvent {
 
 // Sentry Webhook 数据结构
 export interface SentryWebhookData {
-  action: string;
   data: {
+    triggered_rule: string;
     event: SentryEvent;
     issue?: {
       id: string;

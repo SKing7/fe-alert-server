@@ -5,13 +5,20 @@ import { DingTalkMessage, SentryAlertType, SentryWebhookData } from "./types";
 export class SentryProcessor {
   // 根据 webhook 数据判断错误类型
   static determineAlertType(webhookData: SentryWebhookData): string {
-    const { action, data } = webhookData;
-    const issue = data.issue;
+    const { data } = webhookData;
+    const rule = data.triggered_rule;
 
-    console.log(issue);
+    // 出现新Error报警[key=new_error]
+    const regex = /\[key=([^\]]+)\]/;
+    const match = rule.match(regex);
+    let key;
+    if (match) {
+      key = match[1];
+    }
+    console.log("Mathed Rule Key", rule, match, key);
     // 根据 action 和 issue 状态判断类型
-    switch (action) {
-      case "created":
+    switch (key) {
+      case "new_issue":
         return SentryAlertType.NEW_ISSUE;
       default:
         return SentryAlertType.NEW_ISSUE;
