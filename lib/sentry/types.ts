@@ -2,6 +2,7 @@
 export interface SentryEvent {
   project: string;
   title: string;
+  message: string;
   issue_url: string;
   web_url: string;
   timestamp: number;
@@ -53,5 +54,17 @@ export interface DingTalkMessage {
   };
   text?: {
     content: string;
+  };
+  actionCard?: {
+    title: string;
+    text: string;
+    hideAvatar?: string;
+    btnOrientation?: string;
+    singleTitle?: string;
+    singleURL?: string;
+    btns?: Array<{
+      title: string;
+      actionURL: string;
+    }>;
   };
 }
